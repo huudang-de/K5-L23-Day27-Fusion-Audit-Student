@@ -2,29 +2,30 @@
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm: ...
-- Nhánh thực hiện: A / B / C
-- Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md)
+- Tên nhóm: DTH
+- Lớp / Level: L2B
+- Nhánh thực hiện: A (dùng sáu luật có sẵn, điều chỉnh ngưỡng)
+- Thành viên và phân công: xem [TEAM.md](../../TEAM.md).
+- Repo: `K5-L2B-DAY27-DTH-FusionAudit`.
 
-## 2. Tóm tắt ngưỡng và kết quả kiểm định
+## 2. Ngưỡng và kiểm định sequence 01–04
 
-- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`
-- Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`
-- Quỹ lượt mở ảnh đã dùng: `... / 30` lượt (chi tiết trong `ket-qua/audit_log.csv`)
+Ngưỡng được khóa tại tag `lock-d27` (commit `7052378`). Sáu luật kiểm tra phát 8 cờ ứng viên trên bốn sequence: 2 ở `sequence_01`, 0 ở `sequence_02`, 4 ở `sequence_03`, 2 ở `sequence_04`. Audit log ghi 8 lượt: 7 cờ xác nhận đúng, 0 xác nhận sai và 1 cờ calib của `sequence_01/cam03` chưa kết luận vì ảnh nguồn frame 8 không thấy thân xe. Chi tiết và giới hạn bằng chứng nằm trong [check_report.md](../../ket-qua/check_report.md) và [audit_log.csv](../../ket-qua/audit_log.csv).
 
-## 3. Kết quả sequence kiểm tra (sequence 05)
+`sequence_02` là chuỗi sạch theo các luật và ngưỡng đã chọn. Trên `sequence_01/cam03` frame 8–19, xe đỗ và chạy cùng tăng residual (18.71 px và 20.53 px), phù hợp chữ ký số liệu của calibration. Trên `sequence_03/cam05` frame 0–9, xe đỗ giữ 1.93 px trong khi xe chạy đạt 12.48 px, phù hợp chữ ký lệch đồng bộ. Đây là phân loại từ số liệu; không khẳng định quan sát ảnh khi nguồn ảnh không cho thấy thân xe rõ.
 
-Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
+## 3. Hold-out sequence 05
 
-...
+Sau tag `lock-d27`, bộ `fusion_checks_l2.py` chạy một lần trên thư mục nguồn `sequence_05` và xuất 3 cờ: `calib_step` ở `cam01` frame 12–19 (0.75 deg), `implied_speed` cho track 3 frame 14–15 (95 m/s), và `implied_speed` cho track 8 frame 14–15 (91 m/s). Đối chiếu ảnh cam01 f14–15 với tọa độ cuboid cho thấy hai xe giữ nguyên chỗ nhưng track 3 và 8 đổi tọa độ qua lại; hai cờ `implied_speed` xác nhận đúng (LBL). Cờ calibration đã được xem ở f11–12, nhưng chưa thể so hình chiếu vì task CVAT #96 hiện Items: 0, chưa có cuboid annotation.
 
-## 4. Quyết định bàn giao và điều kiện
+Audit log hiện ghi 11 lượt (8 training, 3 hold-out), trong giới hạn 30. Track 3/8 đã xác nhận trực quan; `calib_step` vẫn chưa kết luận do cần cuboid overlay trên task #96 để so vị trí chiếu.
 
-Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket-qua/qc6.csv` và `ket-qua/decision.md`):
+## 4. Quyết định bàn giao
 
-...
+Tổng hợp trong [qc6.csv](../../ket-qua/qc6.csv) và [decision.md](../../ket-qua/decision.md): 9 đơn vị Release, 3 Rework và 3 Hold. Rework gồm `sequence_03` (cam05 đồng bộ, track 2/4/6), `sequence_04` (track 5/90), và `sequence_05` (ID swap track 3/8). Calibration `sequence_01/cam03` và `sequence_05/cam01` vẫn chưa chốt; `sequence_05/cam03` và `cam05` chờ kiểm lại sau khi sửa track.
 
-## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
+## 5. Đóng góp và trình bày
 
-- Chi tiết đóng góp cá nhân và Exit ticket nằm trong từng tệp `report/team/<MSSV>_<HoTen>.md`.
-- Nếu có làm phần cộng điểm Xưởng tính năng CVAT: xem `ket-qua/cvat_features.md` và mã trong `ket-qua/tinh-nang/`.
+- P1 chốt ngưỡng và Slide 1; P2 chạy kiểm tra, kiểm cờ `sequence_03` và hold-out; P3 quản lý audit log, kiểm tra cờ `sequence_01` và điều phối; P4 lập QC và kiểm tra `sequence_04`.
+- Bộ slide có 5 trang, không chứa ảnh dữ liệu. Slide 4 nêu 2 cờ hold-out đúng và 1 cờ calibration chưa kết luận.
+- Báo cáo cá nhân của từng thành viên nằm trong `report/team/`.

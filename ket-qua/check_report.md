@@ -55,3 +55,7 @@
 *\*Trên `sequence_01/cam03`, con số cả 20 frame gộp cả đoạn khớp f0–7 và đoạn lệch f8–19; tách riêng f8–19 cho thấy cả xe đỗ (18.71 px) và xe chạy (20.53 px) đều lệch lớn.*
 
 *(Nhánh C không áp dụng nếu nhóm làm nhánh A/B; nếu nhóm chọn nhánh C, bổ sung dòng `recall = đúng / tổng lỗi xác nhận` sau khi chốt xác nhận CVAT.)*
+
+## Hold-out · sequence 05 (sau tag `lock-d27`)
+
+Chạy `fusion_checks_l2.py` đúng một lần sau tag, phát 3 cờ. Đã đối chiếu ảnh cam01 f14–15 với hai track: xe giữ vị trí nhưng track 3 và 8 đổi tọa độ qua lại; hai cờ `implied_speed` được xác nhận đúng, nguyên nhân `LBL` (ID swap). Cờ `calib_step` cam01 f12–19 (`0.75 deg`) đã mở xem ảnh f11–12, nhưng chưa thể đối chiếu với hình chiếu cuboid vì CVAT task #96 chưa có annotation; để trạng thái chưa kết luận. Audit log gồm 11 lượt tổng, còn dưới ngân sách 30.

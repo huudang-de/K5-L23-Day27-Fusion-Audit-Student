@@ -10,7 +10,9 @@
 | sequence_03 | `cam01`, `cam03` | Release | Xe đỗ 2.05–2.19 px, xe chạy 1.71–2.23 px, góc ≤ 0.153 deg | — |
 | sequence_04 | `track 5` (f0–19), `track 90` (f4–11) | Rework | `track 5` `l=9.50 m` (xe thường ~4.5 m, box quá rộng); `track 90` `< 10 pts` (box ma trống rỗng), cả 2 `checked=yes, correct=yes` | Gán lại kích thước `track 5` (`LBL`) và xóa box ma `track 90` (`LBL`/`MDL`), chạy lại `fusion_checks_l2.py` |
 | sequence_04 | `cam01`, `cam03`, `cam05` (sensor/sync) | Release | Xe đỗ 1.79–3.08 px, xe chạy 2.09–2.92 px, góc ≤ 0.254 deg | — |
-| sequence_05 | Cả sequence (`cam01`, `cam03`, `cam05`) | Hold | Chưa kiểm (`sync_signature=chua_kiem`), chờ chạy hold-out sau tag `lock-d27` | Chạy 1 lần `fusion_checks_l2.py` sau `lock-d27` và kiểm cờ trong quỹ lượt còn lại |
+| sequence_05 | track 3 và track 8 (f14–15) | Rework | `implied_speed` 95 m/s và 91 m/s. Ảnh cam01 f14–15 cho thấy xe giữ nguyên vị trí; hai cuboid đổi chỗ giữa `(18.91,-6.07)` và `(13.63,1.77)` → ID swap, `checked=yes, correct=yes`, nguyên nhân `LBL` | Sửa ID track 3/8 từ f15 và kiểm lại hình chiếu cả ba camera |
+| sequence_05 | `cam01` (f12–19) | Hold | `calib_step` `0.75 deg` từ f12. Ảnh nguồn f11–12 không thấy bước dịch thân xe, nhưng task #96 chưa có cuboid overlay nên chưa xác nhận độ lệch hình chiếu | Nạp `sequence_05/labels.json` vào task #96; so cam01 f11–12 với hình chiếu cuboid, ghi kết quả vào audit log |
+| sequence_05 | `cam03`, `cam05` | Hold | Không có cờ riêng cho hai camera; chờ kiểm hình chiếu sau khi sửa ID swap track 3/8 | Kiểm lại track 3/8 trên hai camera sau khi sửa nhãn; chuyển Release khi không còn lệch |
 
 Mã nguyên nhân: `LBL` (người gán nhãn; box ma chấp nhận cả `MDL`), `MDL` (mô hình tiền gán nhãn / box ma), `SNS` (cảm biến/calib; đồng bộ chấp nhận cả `PRC`), `PRC` (quy trình/xử lý dữ liệu; đồng bộ chấp nhận cả `SNS`).
 Hold: ghi rõ cần kiểm gì thêm.
