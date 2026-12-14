@@ -4,7 +4,7 @@
 
 - Tên nhóm (mã nhóm): DTH
 - Lớp / Level: L2B
-- Nhánh thực hiện: A / B / C
+- Nhánh thực hiện: A
 - Repo nhóm: `K5-L2B-DAY27-DTH-FusionAudit`
 
 ## Thành viên
