@@ -24,9 +24,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: **1–6** (tốc độ trung vị theo chuỗi 0,36–0,58 m/s; coi là đứng yên, phần dịch chuyển nhỏ là nhiễu nhãn).
+- Xe chạy track: **7–10** (tốc độ trung vị 6,77–13,36 m/s).
+- Nhân chứng đang bất đồng: LiDAR có **364–383 điểm/cuboid** ở frame 0; residual giữa hình chiếu cuboid và detection 2D nguồn nằm trong **0,3–3,4 px** qua cam01/cam03/cam05, chưa cho thấy lệch số liệu rõ. Tuy vậy ảnh camera hiển thị nền xanh/xám, không nhận ra thân xe để đối chiếu bằng mắt; ghi nhận **nhân chứng ảnh chưa xác nhận**, không kết luận cuboid đúng/sai chỉ từ ảnh này. Detection 2D trong gói là dữ liệu mô phỏng theo README. Đây là lượt làm quen T1, không tính vào audit log.
 
 ## Cá nhân
 

@@ -5,7 +5,7 @@ Accepts two input layouts:
   * public ONCE:          <id>/<id>.json, lidar_roof/<ms>.bin, <cam>/<ms>.jpg (images already undistorted)
   * the synthetic kit:    calib_log.json, lidar/NNNNNN.pcd, cameras/<cam>/NNNNNN.jpg
 
-Output (CVAT 3D "option 2"): <frame>/<frame>.pcd, <frame>/<cam>.jpg, <frame>/<cam>.jpg.json
+Output (CVAT 3D "option 2"): data/<frame>/<frame>.pcd, data/<frame>/<cam>.jpg, data/<frame>/<cam>.jpg.json
 The .json sidecar is the cvat-image-meta format read by CVAT >= v2.84.0. Points stay in the LiDAR
 sensor frame, so the extrinsic is simply inv(cam_to_velo). Lens distortion is NOT modelled by CVAT:
 on wide-angle cameras the projection drifts towards the image edges.
@@ -74,7 +74,7 @@ def build(seq_dir, out_zip, cams=None, max_frames=None, perturb=None):
     tmp = out_path.with_suffix(".tmp.pcd")
     with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as archive:
         for idx, (stem, lidar) in enumerate(frames):
-            archive.writestr(f"{stem}/{stem}.pcd", pcd_bytes(lidar, tmp))
+            archive.writestr(f"data/{stem}/{stem}.pcd", pcd_bytes(lidar, tmp))
             for cam, info in calib.items():
                 image = seq_dir / f"cameras/{cam}/{stem}.jpg"
                 if not image.exists():  # public ONCE keeps cameras at the top level
@@ -84,8 +84,8 @@ def build(seq_dir, out_zip, cams=None, max_frames=None, perturb=None):
                 mount = np.asarray(info["mount"](idx), float)
                 if fault and cam == fault["cam"] and idx >= fault["frame_from"]:
                     mount = rotate_camera(mount, fault["deg"])
-                archive.write(image, f"{stem}/{cam}.jpg")
-                archive.writestr(f"{stem}/{cam}.jpg.json", json.dumps(sidecar(info["K"], mount)))
+                archive.write(image, f"data/{stem}/{cam}.jpg")
+                archive.writestr(f"data/{stem}/{cam}.jpg.json", json.dumps(sidecar(info["K"], mount)))
     tmp.unlink(missing_ok=True)
     print(f"{out_zip}: {len(frames)} frames x {len(calib)} cameras")
     return fault
