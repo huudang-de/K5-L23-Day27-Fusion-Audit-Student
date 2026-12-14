@@ -7,3 +7,4 @@ sequence_03,11,4,,P2,implied_speed f11-12 84 m/s,Track 4 và track 6 tráo ID gi
 sequence_03,11,6,,P2,implied_speed f11-12 84 m/s,Track 6 và track 4 tráo ID giữa hai xe đỗ; lỗi nhãn LBL
 sequence_04,0,5,cam01,P4,size_plausible l=9.50m,Xe thuong nhung box qua dai/rong (LBL)
 sequence_04,4,90,cam01,P4,no_support <10 pts,Box ma trong rong khong co xe/diem LiDAR (LBL/MDL)
+sequence_02,0,9,cam01,P1,Spot-check sequence_02 sach (0 co) tren CVAT D27-DTH-seq02,Cuboid track 9 (v=11.09 m/s; l=4.48 m; 606 diem LiDAR) om sat dam may diem va chieu len 3 cam (cam01 1.61 px; cam03 4.17 px; cam05 1.04 px); khong co dau hieu lech calib/dong bo hay loi nhan -> xac nhan sequence_02 sach (Release)

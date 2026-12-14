@@ -18,8 +18,8 @@
 ## Điểm nhấn trình bày (≤ 1 phút cho Slide 1)
 1. **Ngưỡng dựa trên số liệu:** Các giá trị được chọn từ phân bố 41 track trong `track_health_01..04.csv`; `sequence_02` có 0 cờ với bộ ngưỡng hiện tại.
 2. **Lý do chọn:** `moving_px = 5.5`, `v_max_car_ms = 35`, `yaw_jump_deg = 90` tách các giá trị bất thường trong bốn sequence; `size_cv = 0.05` và `calib_min_frames = 3` hạn chế cờ do ID swap (`seq03/t4,t6`) và nhiễu ngắn (`seq02/cam03` f1 `4.48 px`). Hold-out `sequence_05` chưa có trong repo nên chưa xác nhận trên hold-out.
-3. **Kết quả script trên tập luyện:** 8 dòng cờ ứng viên (2 ở `seq01`, 0 ở `seq02`, 4 ở `seq03`, 2 ở `seq04`). Audit log ghi đủ 8 lượt; 7 cờ đúng, 1 cờ calibration seq01 chưa kết luận vì ảnh cam03 không thấy thân xe. Hiện chưa có cờ sai được xác nhận.
+3. **Kết quả script trên tập luyện:** 8 dòng cờ ứng viên (2 ở `seq01`, 0 ở `seq02`, 4 ở `seq03`, 2 ở `seq04`). Audit log ghi 9/30 lượt (8 lượt cờ: 7 cờ đúng, 1 cờ calibration `seq01` chưa kết luận vì ảnh `cam03` không thấy thân xe; thêm 1 lượt P1 kiểm chứng chuỗi sạch `seq02/t9` xác nhận `Release`). Hiện chưa có cờ sai được xác nhận.
 
 ## Trạng thái chốt
-- `ket-qua/thresholds.yaml` đã có các ngưỡng nhóm chọn, nhưng chưa tìm thấy tag Git `lock-d27`.
-- Đối chiếu `checked/correct` với audit log: 4 cờ seq03 do P2 ghi trong báo cáo cá nhân; seq04/t5 và seq04/t90 do P4 ghi; P3 xem seq01/t3 và mở cờ calib_step nhưng giữ đúng trạng thái chưa kết luận.
+- `ket-qua/thresholds.yaml` đã được khóa tại tag Git **`lock-d27`** (commit `7052378`).
+- Đối chiếu `checked/correct` với audit log (`9/30` lượt): 4 cờ `seq03` do P2 xác nhận; `seq04/t5` và `seq04/t90` do P4 xác nhận; P3 xem `seq01/t3` và mở cờ `calib_step` nhưng giữ đúng trạng thái chưa kết luận; P1 kiểm chứng sạch `seq02/t9` (`audit_log.csv` dòng 10).
