@@ -18,8 +18,8 @@
 ## Điểm nhấn trình bày (≤ 1 phút cho Slide 1)
 1. **Ngưỡng dựa trên số liệu:** Các giá trị được chọn từ phân bố 41 track trong `track_health_01..04.csv`; `sequence_02` có 0 cờ với bộ ngưỡng hiện tại.
 2. **Lý do chọn:** `moving_px = 5.5`, `v_max_car_ms = 35`, `yaw_jump_deg = 90` tách các giá trị bất thường trong bốn sequence; `size_cv = 0.05` và `calib_min_frames = 3` hạn chế cờ do ID swap (`seq03/t4,t6`) và nhiễu ngắn (`seq02/cam03` f1 `4.48 px`). Hold-out `sequence_05` chưa có trong repo nên chưa xác nhận trên hold-out.
-3. **Kết quả script trên tập luyện:** 8 dòng cờ ứng viên (2 ở `seq01`, 0 ở `seq02`, 4 ở `seq03`, 2 ở `seq04`). Chưa coi đây là 8 cờ đã xác nhận: `audit_log.csv` hiện chưa có lượt xem CVAT; hoàn tất xác nhận trước khi báo precision ở Slide 2.
+3. **Kết quả script trên tập luyện:** 8 dòng cờ ứng viên (2 ở `seq01`, 0 ở `seq02`, 4 ở `seq03`, 2 ở `seq04`). Audit log hiện ghi 2 lượt xem của P4 trên seq04; cả hai cờ được xác nhận đúng. Sáu cờ còn lại chưa có lượt kiểm được ghi, và chưa có cờ sai được xác nhận.
 
 ## Trạng thái chốt
 - `ket-qua/thresholds.yaml` đã có các ngưỡng nhóm chọn, nhưng chưa tìm thấy tag Git `lock-d27`.
-- Cột `checked/correct` ở CSV và audit log cần được đối chiếu lại cùng nhau trước khi trình bày kết quả T3.
+- Đối chiếu `checked/correct` với audit log: seq04/t5 và seq04/t90 đã được P4 ghi nhận; các dòng khác chờ audit.

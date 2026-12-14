@@ -1,18 +1,18 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27
 
-*(Bản soạn bởi P1 · `hungvu208` từ bộ ngưỡng `ket-qua/thresholds.yaml` chạy trên `sequence_01..04`. Các cột `Đã xem`, `Đúng`, `Sai`, `Precision` cần cập nhật lại sau khi nhóm xác nhận cờ trên CVAT qua `ket-qua/audit_log.csv` của P3 và `ket-qua/flags_01..04.csv` của P2.)*
+*(Bản soạn bởi P1 · `hungvu208` từ bộ ngưỡng `ket-qua/thresholds.yaml` chạy trên `sequence_01..04`. Bảng dưới đã cập nhật hai lượt P4 ghi trong `audit_log.csv`; các cờ khác vẫn chờ nhóm xác nhận trên CVAT.)*
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | calib_step | sequence_01 | 1 | 0 | 0 | 0 | chờ CVAT | `cam03`, frame 8–19 (`1.10 deg`, trung vị 18.7–20.5 px); chờ xác nhận trên CVAT |
 | moving_only | sequence_03 | 1 | 0 | 0 | 0 | chờ CVAT | `cam05`, frame 0–9 (`moving-static 9.7 px`, thực tế `track 8` vẫn lệch đến f15); chờ xác nhận trên CVAT |
-| size_plausible | sequence_04 | 1 | 0 | 0 | 0 | chờ CVAT | `track 5`, frame 0–19 (`l=9.50, w=1.77, h=1.50`); chờ xác nhận trên CVAT |
+| size_plausible | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | `track 5`, frame 0–19 (`l=9.50, w=1.77, h=1.50`); P4 xác nhận trên CVAT, log row seq04/t5 |
 | size_drift | sequence_01 | 1 | 0 | 0 | 0 | chờ CVAT | `track 3`, frame 10–19 (`+25%` chiều dài: 4.35 → 5.44 m, `size_cv=0.1111`); chờ xác nhận trên CVAT |
 | yaw_flip *(nhánh của size_drift)* | sequence_03 | 1 | 0 | 0 | 0 | chờ CVAT | `track 2`, frame 6–9 (nhảy `180.0 deg` tại f5→6 và f9→10); chờ xác nhận trên CVAT |
 | implied_speed | sequence_03 | 2 | 0 | 0 | 0 | chờ CVAT | `track 4` và `track 6`, frame 11–12 (`84 m/s`, nghi cặp đổi ID — `size_cv` 0.0208–0.0210); chờ xác nhận trên CVAT |
-| no_support | sequence_04 | 1 | 0 | 0 | 0 | chờ CVAT | `track 90`, frame 4–11 (`0` điểm LiDAR trong 8 frame liên tiếp, không khớp 2D); chờ xác nhận trên CVAT |
+| no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | `track 90`, frame 4–11 (`0` điểm LiDAR trong 8 frame liên tiếp); P4 xác nhận trên CVAT, log row seq04/t90 |
 
-*Tổng cộng trên 4 sequence có **8 cờ** (mỗi luật chỉ 1–2 cờ ≤ 3 cờ → theo rubric cần xem **tất cả 8 cờ** trên CVAT để đủ điều kiện "≥ 3 cờ mỗi luật hoặc tất cả nếu ít hơn").*
+*Tổng cộng trên 4 sequence có **8 cờ ứng viên** (2 ở seq01, 0 ở seq02, 4 ở seq03, 2 ở seq04). Audit log hiện có **2/8 lượt**; cả 2 cờ seq04 đã xác nhận đúng. Còn 6 cờ chờ kiểm, chưa có cờ sai được ghi nhận. Vì mỗi luật có dưới 3 cờ, rubric yêu cầu xem tất cả cờ thuộc luật đó.*
 
 ## Sequence sạch và điều chỉnh ngưỡng
 
