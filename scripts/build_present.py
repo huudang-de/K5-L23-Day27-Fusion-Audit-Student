@@ -80,7 +80,7 @@ table(p, 54, 165, [260, 170, 418], ["Luật / ngưỡng", "Giá trị hiện dù
     ["size_cv · yaw_jump_deg", "0.05 · 90°", "Seq01/t3 +25%; seq03/t2 yaw jump 180°"],
     ["v_max_car_ms · no_support_frames", "35 m/s · 3", "Seq03/t4,t6 ~84 m/s; seq04/t90 0 điểm × 8 frame"],
 ], row_h=43, size=10)
-panel(p, 54, 405, 852, 65, "Trạng thái phiên bản", ["8 cờ ứng viên; audit log ghi 2/8 đã xem, cả hai đúng. Chưa có tag lock-d27 hoặc hold-out seq05."])
+panel(p, 54, 405, 852, 65, "Trạng thái phiên bản", ["8 cờ ứng viên; audit log ghi 6/8 đã xem, cả sáu đúng; còn 2 cờ seq01. Chưa có tag lock-d27/hold-out seq05."])
 
 # 2 — one true and one false flag
 p = base("Day 27 · Fusion audit · T3", "Một cờ đúng, một cờ sai",

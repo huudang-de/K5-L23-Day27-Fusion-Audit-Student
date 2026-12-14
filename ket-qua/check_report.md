@@ -5,14 +5,14 @@
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | calib_step | sequence_01 | 1 | 0 | 0 | 0 | chờ CVAT | `cam03`, frame 8–19 (`1.10 deg`, trung vị 18.7–20.5 px); chờ xác nhận trên CVAT |
-| moving_only | sequence_03 | 1 | 0 | 0 | 0 | chờ CVAT | `cam05`, frame 0–9 (`moving-static 9.7 px`, thực tế `track 8` vẫn lệch đến f15); chờ xác nhận trên CVAT |
+| moving_only | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | `cam05`, frame 0–9 (`moving-static 9.7 px`); P2 xác nhận trên CVAT, log row seq03/t8 |
 | size_plausible | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | `track 5`, frame 0–19 (`l=9.50, w=1.77, h=1.50`); P4 xác nhận trên CVAT, log row seq04/t5 |
 | size_drift | sequence_01 | 1 | 0 | 0 | 0 | chờ CVAT | `track 3`, frame 10–19 (`+25%` chiều dài: 4.35 → 5.44 m, `size_cv=0.1111`); chờ xác nhận trên CVAT |
-| yaw_flip *(nhánh của size_drift)* | sequence_03 | 1 | 0 | 0 | 0 | chờ CVAT | `track 2`, frame 6–9 (nhảy `180.0 deg` tại f5→6 và f9→10); chờ xác nhận trên CVAT |
-| implied_speed | sequence_03 | 2 | 0 | 0 | 0 | chờ CVAT | `track 4` và `track 6`, frame 11–12 (`84 m/s`, nghi cặp đổi ID — `size_cv` 0.0208–0.0210); chờ xác nhận trên CVAT |
+| yaw_flip *(nhánh của size_drift)* | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | `track 2`, frame 6–9 (nhảy `180.0 deg`); P2 xác nhận trên CVAT, log row seq03/t2 |
+| implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | `track 4` và `track 6`, frame 11–12 (`84 m/s`, ID swap); P2 xác nhận trên CVAT, log row seq03/t4,t6 |
 | no_support | sequence_04 | 1 | 1 | 1 | 0 | 1/1 | `track 90`, frame 4–11 (`0` điểm LiDAR trong 8 frame liên tiếp); P4 xác nhận trên CVAT, log row seq04/t90 |
 
-*Tổng cộng trên 4 sequence có **8 cờ ứng viên** (2 ở seq01, 0 ở seq02, 4 ở seq03, 2 ở seq04). Audit log hiện có **2/8 lượt**; cả 2 cờ seq04 đã xác nhận đúng. Còn 6 cờ chờ kiểm, chưa có cờ sai được ghi nhận. Vì mỗi luật có dưới 3 cờ, rubric yêu cầu xem tất cả cờ thuộc luật đó.*
+*Tổng cộng trên 4 sequence có **8 cờ ứng viên** (2 ở seq01, 0 ở seq02, 4 ở seq03, 2 ở seq04). Audit log hiện có **6/8 lượt**; cả 6 cờ đã xác nhận đều đúng. Còn 2 cờ seq01 chờ kiểm, chưa có cờ sai được ghi nhận. Vì mỗi luật có dưới 3 cờ, rubric yêu cầu xem tất cả cờ thuộc luật đó.*
 
 ## Sequence sạch và điều chỉnh ngưỡng
 

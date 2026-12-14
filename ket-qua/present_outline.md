@@ -7,7 +7,7 @@
 - Phạm vi: sequence 01–04; ngưỡng trong `ket-qua/thresholds.yaml`; chưa có tag `lock-d27` trong repo hiện tại.
 - Bảng: luật | ngưỡng đã chọn | phân bố quan sát được | lý do.
 - `calib_deg = 0.5°` (rubric); `calib_min_frames = 3`; `moving_px = 5.5`; `moving_speed_ms = 2.0`; `size_cv = 0.05`; `yaw_jump_deg = 90°`; `v_max_car_ms = 35`; `no_support_frames = 3`.
-- Bộ kiểm tra phát 8 dòng cờ ứng viên trên seq01–04 (2/0/4/2); audit log ghi 2/8 lượt đã xem ở seq04 và cả hai đúng, 6 lượt còn chờ.
+- Bộ kiểm tra phát 8 dòng cờ ứng viên trên seq01–04 (2/0/4/2); audit log ghi 6/8 lượt đã xem, cả sáu đúng; 2 cờ seq01 còn chờ.
 - Căn cứ: xe đỗ 0–0.75 m/s, xe chạy 6.77–13.36 m/s; seq01/t3 trôi kích thước 25%; seq03/t2 lật yaw 180°; cặp t4/t6 nhảy 84 m/s; seq04/t90 không có điểm trong 8 frame.
 - Nguồn: `ket-qua/thresholds.yaml`, `ket-qua/track_health_01..04.csv`.
 

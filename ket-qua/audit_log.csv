@@ -1,3 +1,7 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_03,5,8,cam05,P2,moving_only f0-9,Frame 5-6 xe đỗ khớp ảnh nhưng track 8 đang chạy lệch khỏi thân xe; lỗi đồng bộ (SNS/PRC)
+sequence_03,6,2,,P2,yaw_flip f6-9,Track 2 đổi hướng 180 độ từ f5 sang f6; lỗi nhãn LBL
+sequence_03,11,4,,P2,implied_speed f11-12 84 m/s,Track 4 và track 6 tráo ID giữa hai xe đỗ; lỗi nhãn LBL
+sequence_03,11,6,,P2,implied_speed f11-12 84 m/s,Track 6 và track 4 tráo ID giữa hai xe đỗ; lỗi nhãn LBL
 sequence_04,0,5,cam01,P4,size_plausible l=9.50m,Xe thuong nhung box qua dai/rong (LBL)
 sequence_04,4,90,cam01,P4,no_support <10 pts,Box ma trong rong khong co xe/diem LiDAR (LBL/MDL)
