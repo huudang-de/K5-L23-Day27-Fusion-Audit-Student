@@ -58,4 +58,4 @@
 
 ## Hold-out · sequence 05 (sau tag `lock-d27`)
 
-Chạy `fusion_checks_l2.py` đúng một lần sau tag, phát 3 cờ. Đã đối chiếu ảnh cam01 f14–15 với hai track: xe giữ vị trí nhưng track 3 và 8 đổi tọa độ qua lại; hai cờ `implied_speed` được xác nhận đúng, nguyên nhân `LBL` (ID swap). Cờ `calib_step` cam01 f12–19 (`0.75 deg`) đã mở xem ảnh f11–12, nhưng chưa thể đối chiếu với hình chiếu cuboid vì CVAT task #96 chưa có annotation; để trạng thái chưa kết luận. Audit log gồm 11 lượt tổng, còn dưới ngân sách 30.
+Chạy `fusion_checks_l2.py` đúng một lần sau tag, phát 3 cờ. Đã đối chiếu ảnh cam01 f14–15 với hai track: xe giữ vị trí nhưng track 3 và 8 đổi tọa độ qua lại; hai cờ `implied_speed` được xác nhận đúng, nguyên nhân `LBL` (ID swap). Cờ `calib_step` cam01 f12–19 (`0.75 deg`) đã xem lại sau khi nhập đúng 200 cuboid vào CVAT task #96. Overlay f12 và f14–15 thấy cuboid trên LiDAR/ảnh camera; kích thước pane chưa đủ để đo sai lệch nhỏ, nên vẫn chưa kết luận. Hai cờ ID swap track 3/8 được xác nhận trực quan. Audit log gồm 12 lượt tổng (9 tập luyện, 3 hold-out), còn dưới ngân sách 30.

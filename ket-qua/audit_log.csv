@@ -8,6 +8,6 @@ sequence_03,11,6,,P2,implied_speed f11-12 84 m/s,Track 6 và track 4 tráo ID gi
 sequence_04,0,5,cam01,P4,size_plausible l=9.50m,Xe thuong nhung box qua dai/rong (LBL)
 sequence_04,4,90,cam01,P4,no_support <10 pts,Box ma trong rong khong co xe/diem LiDAR (LBL/MDL)
 sequence_02,0,9,cam01,P1,Spot-check sequence_02 sach (0 co) tren CVAT D27-DTH-seq02,Cuboid track 9 (v=11.09 m/s; l=4.48 m; 606 diem LiDAR) om sat dam may diem va chieu len 3 cam (cam01 1.61 px; cam03 4.17 px; cam05 1.04 px); khong co dau hieu lech calib/dong bo hay loi nhan -> xac nhan sequence_02 sach (Release)
-sequence_05,12,3,cam01,P3,calib_step f12-19 0.75 deg,"Viewed source f11-12 for track 3: silhouettes stay visually continuous; CVAT task #96 has no cuboid overlay, so projection alignment remains inconclusive"
+sequence_05,12,3,cam01,P3,calib_step f12-19 0.75 deg,"Imported labels.json into CVAT task #96 as 200 cuboids; viewed f12 and f14-15 overlays. Cuboids cover vehicle silhouettes in LiDAR and camera panes, but preview scale does not resolve the small 0.75 deg cam01 calibration step; keep inconclusive pending pixel-level comparison"
 sequence_05,15,3,cam01,P3,implied_speed f14-15 95 m/s,"Track 3 moves from (18.91,-6.07) to track 8's stationary position (13.63,1.77) while the camera image shows the same two vehicle silhouettes; ID swap confirmed"
 sequence_05,15,8,cam01,P3,implied_speed f14-15 91 m/s,"Track 8 moves from (14.28,1.79) to track 3's stationary position (18.88,-6.05) as track 3 takes its place; reciprocal ID swap confirmed"

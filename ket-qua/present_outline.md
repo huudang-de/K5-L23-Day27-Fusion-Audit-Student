@@ -25,8 +25,8 @@
 
 - Chạy đúng một lần sau tag `lock-d27`; tổng cộng 3 cờ.
 - `implied_speed`: track 3 f14–15, 95 m/s, đúng (ID swap); track 8 f14–15, 91 m/s, đúng (ID swap).
-- `calib_step`: cam01 f12–19, 0.75 deg; ảnh f11–12 đã xem nhưng chưa kết luận do task #96 chưa có cuboid overlay.
-- Audit log ghi 12 lượt tổng (9 tập luyện, 3 hold-out), trong giới hạn 30. Nạp `sequence_05/labels.json` để so hình chiếu cam01 f11–12.
+- `calib_step`: cam01 f12–19, 0.75 deg; đã nạp 200 cuboid vào task #96; overlay f12 đã xem, cần đo pixel-level vì bước 0.75° nhỏ.
+- Audit log ghi 12 lượt tổng (9 tập luyện, 3 hold-out), trong giới hạn 30. Task #96 đã có 200 cuboid; pane hiện tại chưa đủ để đo chính xác độ lệch cam01 0.75°.
 - Nguồn: `flags_holdout.csv`, `qc6.csv`.
 
 ## Slide 5 — Quyết định bàn giao

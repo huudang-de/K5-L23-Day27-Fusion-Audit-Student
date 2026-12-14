@@ -16,9 +16,9 @@ Ngưỡng được khóa tại tag `lock-d27` (commit `7052378`). Sáu luật ki
 
 ## 3. Hold-out sequence 05
 
-Sau tag `lock-d27`, bộ `fusion_checks_l2.py` chạy một lần trên thư mục nguồn `sequence_05` và xuất 3 cờ: `calib_step` ở `cam01` frame 12–19 (0.75 deg), `implied_speed` cho track 3 frame 14–15 (95 m/s), và `implied_speed` cho track 8 frame 14–15 (91 m/s). Đối chiếu ảnh cam01 f14–15 với tọa độ cuboid cho thấy hai xe giữ nguyên chỗ nhưng track 3 và 8 đổi tọa độ qua lại; hai cờ `implied_speed` xác nhận đúng (LBL). Cờ calibration đã được xem ở f11–12, nhưng chưa thể so hình chiếu vì task CVAT #96 hiện Items: 0, chưa có cuboid annotation.
+Sau tag `lock-d27`, bộ `fusion_checks_l2.py` chạy một lần trên thư mục nguồn `sequence_05` và xuất 3 cờ: `calib_step` ở `cam01` frame 12–19 (0.75 deg), `implied_speed` cho track 3 frame 14–15 (95 m/s), và `implied_speed` cho track 8 frame 14–15 (91 m/s). Đối chiếu ảnh cam01 f14–15 với tọa độ cuboid cho thấy hai xe giữ nguyên chỗ nhưng track 3 và 8 đổi tọa độ qua lại; hai cờ `implied_speed` xác nhận đúng (LBL). Đã nhập đúng `sequence_05/labels.json` vào CVAT task #96: 200 cuboid, 10 object/frame; frame 12 và 14–15 hiện overlay trên LiDAR và các camera. Hai ID swap track 3/8 được xác nhận trực quan. Cờ calibration 0.75° đã được xem cùng overlay nhưng pane chưa đủ lớn để đo offset nhỏ, nên vẫn chưa kết luận.
 
-Audit log hiện ghi 12 lượt (9 training, 3 hold-out), trong giới hạn 30. Track 3/8 đã xác nhận trực quan; `calib_step` vẫn chưa kết luận do cần cuboid overlay trên task #96 để so vị trí chiếu.
+Audit log hiện ghi 12 lượt (9 training, 3 hold-out), trong giới hạn 30. Track 3/8 đã xác nhận trực quan trên ảnh và overlay CVAT; `calib_step` vẫn chưa kết luận do cần đo residual pixel của cam01 qua f11–19.
 
 ## 4. Quyết định bàn giao
 

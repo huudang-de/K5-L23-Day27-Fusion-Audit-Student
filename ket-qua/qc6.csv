@@ -11,6 +11,6 @@ sequence_03,cam05,,co,4,0,SNS,Rework,Dong bo lai cam05 (gap +10.55 px f0-9) va s
 sequence_04,cam01,,khong,2,0,LBL,Rework,Sua kich thuoc track 5 (l=9.50 m -> ~4.5 m) va xoa box ma track 90 (f4-11)
 sequence_04,cam03,,khong,0,0,,Release,
 sequence_04,cam05,,khong,0,0,,Release,
-sequence_05,cam01,,chua_kiem,2,0,LBL,Rework,Sua ID swap track 3/8 da xac nhan; calib_step 0.75 deg f12-19 van Hold cho den khi nap cuboid vao task 96 va doi chieu
+sequence_05,cam01,,chua_kiem,2,0,LBL,Rework,Sua ID swap track 3/8 da xac nhan; calib_step 0.75 deg f12-19 van Hold; da xem overlay task 96 nhung can do residual pixel cam01
 sequence_05,cam03,,chua_kiem,0,0,chua_kiem,Hold,Kiem tra lai hinh chieu sau khi sua ID swap track 3/8; khong co loi rieng camera duoc xac nhan
 sequence_05,cam05,,chua_kiem,0,0,chua_kiem,Hold,Kiem tra lai hinh chieu sau khi sua ID swap track 3/8; khong co loi rieng camera duoc xac nhan
