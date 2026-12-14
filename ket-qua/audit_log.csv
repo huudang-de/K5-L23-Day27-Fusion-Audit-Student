@@ -1,4 +1,6 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,8,4,cam03,P3,calib_step f8-19 1.10 deg,"CVAT frame 8 cam03 source has no visible vehicle body; camera projection cannot be judged visually, numeric residual jump supports flag but image check inconclusive"
+sequence_01,10,3,,P3,size_drift f10-19 +25%,CVAT track 3 length is 4.35 m at frame 0 and 5.44 m at frame 10-19; cuboid size drift confirmed
 sequence_03,5,8,cam05,P2,moving_only f0-9,Frame 5-6 xe đỗ khớp ảnh nhưng track 8 đang chạy lệch khỏi thân xe; lỗi đồng bộ (SNS/PRC)
 sequence_03,6,2,,P2,yaw_flip f6-9,Track 2 đổi hướng 180 độ từ f5 sang f6; lỗi nhãn LBL
 sequence_03,11,4,,P2,implied_speed f11-12 84 m/s,Track 4 và track 6 tráo ID giữa hai xe đỗ; lỗi nhãn LBL
