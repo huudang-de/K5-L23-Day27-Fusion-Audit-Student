@@ -4,9 +4,10 @@
 
 ## Slide 1 — Ngưỡng đã khóa và căn cứ
 
-- Phạm vi: sequence 01–04; phiên bản ngưỡng/tag: `[commit hoặc tag lock-d27]`.
+- Phạm vi: sequence 01–04; ngưỡng trong `ket-qua/thresholds.yaml`; chưa có tag `lock-d27` trong repo hiện tại.
 - Bảng: luật | ngưỡng đã chọn | phân bố quan sát được | lý do.
-- Giữ `calib_deg = 0.5°` theo rubric. Điền các ngưỡng còn lại từ `ket-qua/thresholds.yaml` và số liệu trong `track_health_01..04.csv`.
+- `calib_deg = 0.5°` (rubric); `calib_min_frames = 3`; `moving_px = 5.5`; `moving_speed_ms = 2.0`; `size_cv = 0.05`; `yaw_jump_deg = 90°`; `v_max_car_ms = 35`; `no_support_frames = 3`.
+- Căn cứ: xe đỗ 0–0.75 m/s, xe chạy 6.77–13.36 m/s; seq01/t3 trôi kích thước 25%; seq03/t2 lật yaw 180°; cặp t4/t6 nhảy 84 m/s; seq04/t90 không có điểm trong 8 frame.
 - Nguồn: `ket-qua/thresholds.yaml`, `ket-qua/track_health_01..04.csv`.
 
 ## Slide 2 — Một cờ đúng, một cờ sai
@@ -18,11 +19,12 @@
 
 ## Slide 3 — Tách calibration khỏi đồng bộ thời gian
 
-- So sánh cùng camera và frame: xe đỗ `[track, median residual px]`; xe chạy `[track, median residual px, tốc độ]`.
+- **Seq01/cam03, frame 8–19:** đỗ 18.71 px (n=48), chạy 20.53 px (n=37), chênh +1.82 px; cả hai nhóm cùng lệch → chữ ký số liệu của calibration.
+- **Seq03/cam05, frame 0–9:** đỗ 1.93 px (n=50), chạy 12.48 px (n=35), chênh +10.55 px; ví dụ track 8 chạy 10.60 m/s, residual 20.08 px → chữ ký số liệu của lệch đồng bộ.
 - Dấu calibration: xe đỗ và xe chạy lệch gần tương tự.
 - Dấu đồng bộ: xe đỗ khớp hơn; độ lệch xe chạy tăng theo tốc độ.
-- Kết luận có điều kiện: `[calibration / đồng bộ / chưa đủ bằng chứng]`, khoảng frame `[ ]`.
-- Nguồn: `ket-qua/check_report.md`, `ket-qua/audit_log.csv` và các dòng cờ liên quan.
+- Kết luận hiện tại dựa trên phép đo số; xác nhận ảnh CVAT còn chờ ghi audit log.
+- Nguồn: `ket-qua/check_report.md`, `ket-qua/flags_01..04.csv`.
 
 ## Slide 4 — Hold-out sequence 05
 

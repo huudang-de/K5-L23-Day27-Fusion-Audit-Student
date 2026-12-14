@@ -71,15 +71,16 @@ def table(page, x, y, widths, headers, rows, row_h=39, size=10):
 
 # 1 — thresholds and evidence
 p = base("Day 27 · Fusion audit · T2", "Ngưỡng đã khóa và căn cứ",
-         "Điền từ phân bố track của sequence 01–04; giữ nguyên calib_deg theo tiêu chí bài lab", 1,
+         "Ngưỡng nhóm trong ket-qua/thresholds.yaml · phạm vi số liệu sequence 01–04", 1,
          "Nguồn: thresholds.yaml · track_health_01..04.csv")
 table(p, 54, 165, [260, 170, 418], ["Luật / ngưỡng", "Giá trị đã khóa", "Căn cứ từ dữ liệu"], [
     ["calib_deg", "0.5° (cố định)", "Tiêu chí lô theo đề bài"],
-    ["calib_min_frames · moving_px", "[điền]", "[phân bố / số liệu]"],
-    ["size_cv · yaw_jump_deg", "[điền]", "[phân bố / số liệu]"],
-    ["v_max_car_ms · no_support_frames", "[điền]", "[phân bố / số liệu]"],
+    ["calib_min_frames · moving_px", "3 · 5.5 px", "Seq03/cam05 sync gap 9.7 px; seq02 sạch tối đa 4.48 px"],
+    ["moving_speed_ms", "2.0 m/s", "Đỗ ≤0.75; chạy ≥6.77 m/s trong track_health"],
+    ["size_cv · yaw_jump_deg", "0.05 · 90°", "Seq01/t3 +25%; seq03/t2 yaw jump 180°"],
+    ["v_max_car_ms · no_support_frames", "35 m/s · 3", "Seq03/t4,t6 ~84 m/s; seq04/t90 0 điểm × 8 frame"],
 ], row_h=43, size=10)
-panel(p, 54, 392, 852, 78, "Khóa phiên bản", ["Tag / commit: [lock-d27]     ·     Nhánh: [A / B / C]     ·     Người chốt: [ ]"])
+panel(p, 54, 405, 852, 65, "Trạng thái phiên bản", ["Ngưỡng đã có trong ket-qua/thresholds.yaml; chưa tìm thấy tag lock-d27 trong repo."])
 
 # 2 — one true and one false flag
 p = base("Day 27 · Fusion audit · T3", "Một cờ đúng, một cờ sai",
@@ -96,9 +97,9 @@ table(p, 54, 343, [280, 180, 180, 208], ["Luật", "Đã xem", "Đúng", "Precis
 p = base("Day 27 · Fusion audit · Chẩn đoán", "Calibration hay lệch đồng bộ?",
          "So xe đỗ và xe chạy trên cùng camera, cùng frame; ghi độ lệch theo pixel", 3,
          "Nguồn: check_report.md · audit_log.csv · dòng cờ liên quan")
-panel(p, 54, 164, 416, 190, "Dấu calibration", ["Xe đỗ: [track · median px]", "Xe chạy: [track · median px]", "Hai nhóm lệch gần tương tự → nghi calibration"])
-panel(p, 490, 164, 416, 190, "Dấu đồng bộ thời gian", ["Xe đỗ: [track · median px]", "Xe chạy: [track · median px · tốc độ]", "Độ lệch xe chạy tăng theo tốc độ → nghi đồng bộ"])
-panel(p, 54, 378, 852, 94, "Kết luận có bằng chứng", ["[Camera · frame range · track · calibration / đồng bộ / chưa đủ bằng chứng]"])
+panel(p, 54, 164, 416, 190, "Chữ ký calibration · seq01/cam03 f8–19", ["Xe đỗ: median 18.71 px (n=48)", "Xe chạy: median 20.53 px (n=37)", "Chênh +1.82 px; hai nhóm cùng lệch tương tự"])
+panel(p, 490, 164, 416, 190, "Chữ ký đồng bộ · seq03/cam05 f0–9", ["Xe đỗ: median 1.93 px (n=50)", "Xe chạy: median 12.48 px (n=35)", "Chênh +10.55 px; track 8: 10.60 m/s, 20.08 px"])
+panel(p, 54, 378, 852, 94, "Trạng thái kiểm chứng", ["Phân loại theo số liệu: seq01/cam03 calibration · seq03/cam05 sync. Đối chiếu ảnh CVAT và audit log còn chờ."])
 
 # 4 — holdout
 p = base("Day 27 · Fusion audit · T4", "Hold-out sequence 05",
