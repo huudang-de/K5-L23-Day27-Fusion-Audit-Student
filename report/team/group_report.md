@@ -10,7 +10,7 @@
 
 ## 2. Ngưỡng và kiểm định sequence 01–04
 
-Ngưỡng được khóa tại tag `lock-d27` (commit `7052378`). Sáu luật kiểm tra phát 8 cờ ứng viên trên bốn sequence: 2 ở `sequence_01`, 0 ở `sequence_02`, 4 ở `sequence_03`, 2 ở `sequence_04`. Audit log ghi 8 lượt: 7 cờ xác nhận đúng, 0 xác nhận sai và 1 cờ calib của `sequence_01/cam03` chưa kết luận vì ảnh nguồn frame 8 không thấy thân xe. Chi tiết và giới hạn bằng chứng nằm trong [check_report.md](../../ket-qua/check_report.md) và [audit_log.csv](../../ket-qua/audit_log.csv).
+Ngưỡng được khóa tại tag `lock-d27` (commit `7052378`). Sáu luật kiểm tra phát 8 cờ ứng viên trên bốn sequence: 2 ở `sequence_01`, 0 ở `sequence_02`, 4 ở `sequence_03`, 2 ở `sequence_04`. Audit log có 9 lượt trên tập luyện (8 lượt kiểm cờ và 1 spot-check sạch ở `sequence_02`): 7 cờ đúng, 0 sai xác nhận và 1 cờ calib `sequence_01/cam03` chưa kết luận. Chi tiết và giới hạn bằng chứng nằm trong [check_report.md](../../ket-qua/check_report.md) và [audit_log.csv](../../ket-qua/audit_log.csv).
 
 `sequence_02` là chuỗi sạch theo các luật và ngưỡng đã chọn. Trên `sequence_01/cam03` frame 8–19, xe đỗ và chạy cùng tăng residual (18.71 px và 20.53 px), phù hợp chữ ký số liệu của calibration. Trên `sequence_03/cam05` frame 0–9, xe đỗ giữ 1.93 px trong khi xe chạy đạt 12.48 px, phù hợp chữ ký lệch đồng bộ. Đây là phân loại từ số liệu; không khẳng định quan sát ảnh khi nguồn ảnh không cho thấy thân xe rõ.
 
@@ -18,7 +18,7 @@ Ngưỡng được khóa tại tag `lock-d27` (commit `7052378`). Sáu luật ki
 
 Sau tag `lock-d27`, bộ `fusion_checks_l2.py` chạy một lần trên thư mục nguồn `sequence_05` và xuất 3 cờ: `calib_step` ở `cam01` frame 12–19 (0.75 deg), `implied_speed` cho track 3 frame 14–15 (95 m/s), và `implied_speed` cho track 8 frame 14–15 (91 m/s). Đối chiếu ảnh cam01 f14–15 với tọa độ cuboid cho thấy hai xe giữ nguyên chỗ nhưng track 3 và 8 đổi tọa độ qua lại; hai cờ `implied_speed` xác nhận đúng (LBL). Cờ calibration đã được xem ở f11–12, nhưng chưa thể so hình chiếu vì task CVAT #96 hiện Items: 0, chưa có cuboid annotation.
 
-Audit log hiện ghi 11 lượt (8 training, 3 hold-out), trong giới hạn 30. Track 3/8 đã xác nhận trực quan; `calib_step` vẫn chưa kết luận do cần cuboid overlay trên task #96 để so vị trí chiếu.
+Audit log hiện ghi 12 lượt (9 training, 3 hold-out), trong giới hạn 30. Track 3/8 đã xác nhận trực quan; `calib_step` vẫn chưa kết luận do cần cuboid overlay trên task #96 để so vị trí chiếu.
 
 ## 4. Quyết định bàn giao
 

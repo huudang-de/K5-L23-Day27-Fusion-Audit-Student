@@ -53,8 +53,8 @@ panel(p,54,382,852,92,"Khóa hold-out",["Ngưỡng cố định tại tag trư�
 # Slide 2: verified and open flags
 p=page(2,"Day 27 · T3","Cờ đúng và cờ chưa kết luận","Không có cờ sai nào đã xác nhận","Nguồn: flags_01..04.csv · flags_holdout.csv · audit_log.csv")
 panel(p,54,162,416,176,"Đã xác nhận đúng",["seq03/cam05 · moving_only f0–9: đỗ 1.93 px, chạy 12.48 px; P2 xác nhận sync.","seq04/track90 · no_support f4–11: 0 điểm LiDAR ×8 frame; P4 xác nhận box ma.","seq05/track3 & track8 · implied_speed 95 / 91 m/s: ảnh f14–15 giữ xe tại chỗ, ID đổi chéo."],10.5)
-panel(p,490,162,416,176,"Còn mở",["seq01/cam03 · calib_step f8–19: ảnh f8 không thấy thân xe để đối chiếu.","seq05/cam01 · calib_step 0.75° f12–19: đã xem f11–12, cần cuboid overlay.","Audit log: 11 lượt / 30; 2 cờ hold-out đúng, 1 chưa kết luận."],10.5)
-table(p,54,372,[240,190,190,242],["Trên seq01–04","Cờ","Đúng","Kết quả"],[["đã xem","8","7","0 sai, 1 chưa kết luận"]],row_h=42,size=10)
+panel(p,490,162,416,176,"Còn mở",["seq01/cam03 · calib_step f8–19: ảnh f8 không thấy thân xe để đối chiếu.","seq05/cam01 · calib_step 0.75° f12–19: đã xem f11–12, cần cuboid overlay.","Audit log: 12 lượt / 30; 2 cờ hold-out đúng, 1 chưa kết luận."],10.5)
+table(p,54,372,[240,190,190,242],["Phạm vi","Cờ","Đúng","Sai / pending"],[["sequence 01–04","8","7","0 / 1"]],row_h=42,size=10)
 
 # Slide 3: signatures
 p=page(3,"Day 27 · Chẩn đoán","Calibration hay lệch đồng bộ?","So độ lệch xe đỗ và xe chạy trong cùng camera","Nguồn: check_report.md · audit_log.csv")
