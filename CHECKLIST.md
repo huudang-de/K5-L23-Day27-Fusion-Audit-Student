@@ -6,12 +6,12 @@
 
 | Bí danh | GitHub | Vai trò | Máy CVAT | Phần trình bày |
 | --- | --- | --- | --- | --- |
-| P1 | **hungvu208** | Trưởng guideline, chốt ngưỡng và viết báo cáo kiểm tra | 02 | Slide 1 · Ngưỡng |
-| P2 | **hungnv0903** | Chạy lệnh, quản lý cờ, kiểm checkpoint và đẩy bài | 03, sau khóa thêm 05 nếu cần | Slide 4 · Hold-out |
-| P3 | **huudang-de** | Trưởng nhật ký kiêm điều phối, tổng hợp báo cáo và slide | 01 | Slide 2 · Cờ đúng và sai |
-| P4 | **Tuan-Bach** | Trưởng QC, xác định nguyên nhân và quyết định bàn giao | 04 | Slide 3 và 5 · Chẩn đoán và quyết định |
+| P1 | **hungvu208** · Vũ Hữu Hưng · `2A202603306` | Trưởng guideline, chốt ngưỡng và viết báo cáo kiểm tra | 02 | Slide 1 · Ngưỡng |
+| P2 | **hungnv0903** · Nguyễn Văn Hùng · `2A202603295` | Chạy lệnh, quản lý cờ, kiểm checkpoint và đẩy bài | 03, sau khóa thêm 05 nếu cần | Slide 4 · Hold-out |
+| P3 | **huudang-de** · Nguyễn Hữu Đăng · `2A202603300` | Trưởng nhật ký kiêm điều phối, tổng hợp báo cáo và slide | 01 | Slide 2 · Cờ đúng và sai |
+| P4 | **Tuan-Bach** · Bạch Đăng Ngọc Tuấn · `2A202603314` | Trưởng QC, xác định nguyên nhân và quyết định bàn giao | 04 | Slide 3 và 5 · Chẩn đoán và quyết định |
 
-P3 · Nguyễn Hữu Đăng · MSSV `2A202603300` · `208758193+huudang-de@users.noreply.github.com`
+Email P1 · `hungdabc1234@gmail.com` · P2 · `83279489+hungnv0903@users.noreply.github.com` · P3 · `208758193+huudang-de@users.noreply.github.com` · P4 · `bachtuan2612@gmail.com`.
 
 Mỗi sequence chỉ nạp lên **một máy CVAT**. Ai muốn xem ảnh thì đến máy phụ trách. P2 có thể chạy script trên cả gói dữ liệu. Các tệp kết quả dưới đây nằm trong `ket-qua/` trừ khi ghi đường dẫn khác.
 
@@ -92,10 +92,10 @@ Chạy từ gốc repo. Mỗi checkpoint phải trả về mã `0`. P2 kiểm tr
 
 **Báo cáo và Exit ticket đã có trên fork**
 
-- [ ] hungvu208
-- [ ] hungnv0903
+- [ ] hungvu208 · Vũ Hữu Hưng · `2A202603306_VuHuuHung.md`
+- [ ] hungnv0903 · Nguyễn Văn Hùng · `2A202603295_NguyenVanHung.md`
 - [ ] huudang-de · `report/team/2A202603300_NguyenHuuDang.md`
-- [ ] Tuan-Bach
+- [ ] Tuan-Bach · Bạch Đăng Ngọc Tuấn · `2A202603314_BachDangNgocTuan.md`
 
 **Đã tự nộp URL fork trên LMS**
 
