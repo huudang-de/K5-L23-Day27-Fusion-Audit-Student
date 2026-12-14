@@ -1,0 +1,13 @@
+# Day 27 · ngưỡng của nhóm DTH (P1 hungvu208). Mỗi dòng một lý do lấy từ track_health_01..04.csv và phân bố dữ liệu.
+calib_deg: 0.5          # tiêu chí lô, không đổi (cam sạch ≤ 0.25 deg; seq01/cam03 lỗi calib nhảy 1.03–1.16 deg từ frame 8–19)
+calib_min_frames: 3     # lý do: nhiễu ngẫu nhiên ở seq02 sạch và seq04 chỉ kéo dài 1–2 frame (≤ 4.48 px), còn lỗi thật kéo dài 10–12 frame liên tiếp (seq01/cam03 f8–19, seq03/cam05 f0–9); đặt 3 frame (0.3 s) lọc nhiễu đơn lẻ mà vẫn bắt trọn lỗi thật
+moving_px: 5.5          # lý do: trên 11/12 cam không lệch đồng bộ (kể cả seq02 sạch và seq01/cam03 lỗi calib), chênh lệch moving-static tối đa chỉ 4.48 px (seq02/cam03 f1); còn seq03/cam05 lệch đồng bộ đạt 6.28–13.79 px (trung vị 9.7 px) ở f0–9; chọn 5.5 px nằm giữa [4.48, 6.28] px
+moving_speed_ms: 2.0    # lý do: trong track_health_01..04.csv, 25/41 track xe đỗ có speed_ms 0.00–0.75 m/s, 16/41 track xe chạy đạt 6.77–13.36 m/s; khoảng trống rộng [0.75, 6.77] m/s nên đặt 2.0 m/s tách sạch hai nhóm
+size_cv: 0.05           # lý do: 38/41 track có size_cv = 0.0, 2 track đổi ID ở seq03 (t4, t6) có size_cv = 0.0208–0.0210 (đổi 4.2–4.4%), chỉ seq01/t3 trôi thật có size_cv = 0.1111 (đổi 25%); đặt 0.05 (ngưỡng cờ 2*size_cv = 10%) tách sạch trôi thật khỏi nhiễu ID swap
+yaw_jump_deg: 90        # lý do: 40/41 track có max_yaw_jump_deg = 0.0 deg, riêng seq03/t2 lật hướng 180.0 deg ở f5->6 và f9->10; đặt 90 deg (không thể quay >90 deg trong 0.1 s) tách hẳn nhiễu quay bình thường khỏi lật hướng
+v_max_car_ms: 35        # lý do: 39/41 track bình thường có speed_ms ≤ 13.36 m/s (bước nhảy lớn nhất 14.1 m/s ở seq01/t10), còn cặp ID swap seq03/t4 và t6 nhảy 84.4–84.5 m/s ở f11->12; đặt 35 m/s (~126 km/h) vừa dư 2.5x so với xe thật vừa bắt cả ID swap khoảng cách ngắn (~3.5 m)
+no_support_frames: 3    # lý do: 40/41 track xe thật đều có ≥ 336 điểm LiDAR/frame (min 336–534 điểm), riêng box ma seq04/t90 có 0 điểm suốt 8 frame liên tiếp (f4–11); đặt 3 frame tránh che khuất tạm 1–2 frame nhưng bắt chắc box ma
+min_points: 10
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
